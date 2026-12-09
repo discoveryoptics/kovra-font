@@ -2,7 +2,7 @@
 
 A neo-grotesk sans serif in the Akzidenz tradition: tall x-height (520/700), low contrast,
 level-cut terminals, double-storey a, single-storey g. Four weights: Light 300, Regular 400,
-Medium 500, Bold 700. 185 glyphs per weight (Basic Latin, Latin-1 letters, Š Ž, common symbols),
+Medium 500, Bold 700. 190 glyphs per weight (Basic Latin, Latin-1 letters, Š Ž, common symbols incl. ® ™ ± µ →),
 with kerning.
 
 All outlines are generated from code (`tools/`), driven by one stem-width parameter per weight.

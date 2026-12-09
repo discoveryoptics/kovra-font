@@ -1,6 +1,6 @@
 """Kovra glyph construction. Every glyph is drawn from the weight parameters P."""
 from geom import (INF, Sh, U, rect, clip, poly, blob, ell, ring, dshape, seg, seg_wh,
-                  stroke, move, mirror, flipv, rot180, rotate)
+                  stroke, move, mirror, flipv, rot180, rotate, xf, embolden)
 
 
 class Params:
@@ -696,6 +696,51 @@ def make_glyphs(P):
         stroke([("m", 200, pb + H / 2), ("c", 100, pb + H / 2, 100, pb + 100, 100, pb + 180),
                 ("l", 100, (pt + pb) / 2 - 120), ("c", 100, (pt + pb) / 2 - 40, 60, (pt + pb) / 2, 0, (pt + pb) / 2)], H * 1.1)),
         sD + 10, sD)
+
+    # plusminus: plus above, bar below, stack centred on the math axis
+    pm_g = 60 + sw * 0.2
+    pm_h = Wp + pm_g + sw
+    pm_b = MA - pm_h / 2
+    pm_c = pm_b + sw + pm_g + Wp / 2
+    put("plusminus", 0xB1, U(rect(0, pm_c - sw / 2, Wp, pm_c + sw / 2),
+                             rect(Wp / 2 - sw / 2, pm_c - Wp / 2, Wp / 2 + sw / 2, pm_c + Wp / 2),
+                             rect(0, pm_b, Wp, pm_b + sw)), sD + 30, sD + 30)
+
+    # arrowright: shaft on the math axis, 90-degree head with a square-cut tip
+    War = wd(700)
+    ah = wd(232)
+    head = stroke([("m", War - ah, MA + ah), ("l", War, MA), ("l", War - ah, MA - ah)], sw)
+    head = clip(head, x1=War)
+    put("arrowright", 0x2192, U(rect(0, MA - sw / 2, War - sw * 0.5, MA + sw / 2), head), sD + 20, sD + 20)
+
+    # mu / micro: u with the left stem carried down to the descender
+    put("mu", 0xB5, U(u_shape, rect(0, DESC, V, XH - ncy + 1)), sS, sS)
+
+    # small-cap marks: scale cap glyphs, then embolden back to a text-like stem
+    def mark(name, sc, stem):
+        sh = xf(g[name]["s"], sc, 0, 0, sc, 0, 0)
+        return embolden(sh, max(0, stem - VC * sc))
+
+    # registered: full cap-height circle with a reduced R inside
+    rD = CAP + 2 * OC
+    rt = V * 0.8
+    r_ring = ring(0, -OC, rD, CAP + OC, rt, rt, rt, rt, 0.56, 0.56)
+    rsc = 0.50
+    rR = mark("R", rsc, V * (0.80 - (V - 84) * 0.0025))
+    rb = rR.bounds()
+    rR = move(rR, rD / 2 - (rb[0] + rb[2]) / 2 + 6, CAP / 2 - (rb[1] + rb[3]) / 2)
+    put("registered", 0xAE, U(r_ring, rR), cR, cR)
+
+    # trademark: superior T and M sitting on the cap height
+    tsc = 0.42
+    tst = V * (0.80 - (V - 84) * 0.0030)
+    tT = mark("T", tsc, tst)
+    tM = mark("M", tsc * 1.04, tst)
+    tb, mb = tT.bounds(), tM.bounds()
+    ty = CAP - tb[3]
+    tT = move(tT, -tb[0], ty)
+    tM = move(tM, (tb[2] - tb[0]) + 36 + V * 0.3 - mb[0], CAP - mb[3])
+    put("trademark", 0x2122, U(tT, tM), sD + 10, sD + 10)
 
     # =========================================================
     # ACCENTS and composites

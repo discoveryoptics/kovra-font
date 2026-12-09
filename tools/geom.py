@@ -182,3 +182,16 @@ def rotate(s, deg, cx, cy):
 
 def shear(s, slant_deg):
     return xf(s, 1, 0, math.tan(math.radians(slant_deg)), 1, 0, 0)
+
+
+def embolden(s, w):
+    """Grow a shape outward by w/2 on every side (miter joins keep corners square)."""
+    if w <= 0:
+        return s
+    p = Path()
+    s.p.draw(p.getPen())
+    r = p.stroke(w, LineCap.BUTT_CAP, LineJoin.MITER_JOIN, 4)
+    if r is not None:
+        p = r
+    p.convertConicsToQuads()
+    return s | Sh(pathops.simplify(p))
