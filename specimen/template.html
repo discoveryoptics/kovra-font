@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovra Type Specimen</title>
+<meta name="claude:search" content="A type specimen for Kovra, a neo-grotesk sans serif family in four weights. Visitors type their own text into a live tester, switch weights and sizes, inspect vertical metrics on a diagram and browse every glyph. Set in black and white with a red accent, like a printed foundry specimen sheet.">
+<style>
+/* VOICE  foundry specimen: confident, quiet, precise
+   IDEA   a printed type-specimen sheet from a small foundry
+   PICTURE the wordmark set huge in Bold, then a live tester that is itself the working picture
+   COLOUR white paper, black ink, one signal red for measurements and the active state
+   TYPE   Kovra only, all four weights
+   LAYOUT wordmark full width; tester under it; weights, metrics, glyphs, text in bands; one column on phones */
+__FONTFACES__
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f0);--mute:light-dark(#6b6b6b,#9a9a96);--rule:light-dark(#0b0b0b,#f2f2f0);--hair:light-dark(#dcdcdc,#2a2a2a);--red:light-dark(#e4002b,#ff3b55);--tile:light-dark(#f4f4f2,#171717)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 Kovra,system-ui,sans-serif;overflow-x:clip;font-kerning:normal}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:3px solid var(--rule)}
+h2{font:700 clamp(26px,3vw,36px)/1.05 Kovra,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.mast{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:500;padding-top:18px}
+.mast span{white-space:nowrap}
+.hero{padding-top:8px;padding-bottom:20px}
+.word{font:700 clamp(120px,27vw,400px)/.86 Kovra,sans-serif;letter-spacing:-.045em;margin:0;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;border-top:3px solid var(--rule);padding-top:14px;margin-top:18px}
+.facts b{display:block;font:700 clamp(28px,3.4vw,44px)/1 Kovra,sans-serif;letter-spacing:-.02em}
+.facts small{color:var(--mute);font-size:14px}
+.tester{border:1px solid var(--hair);background:var(--tile)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--hair)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,input:focus-visible,.live:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+label.sz{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+label.sz output{color:var(--ink);font-variant-numeric:tabular-nums;width:3.2em}
+input[type=range]{accent-color:var(--red);width:min(260px,50vw);height:44px}
+.reset{margin-left:auto}
+.live{padding:clamp(16px,3vw,36px);font-size:96px;line-height:1.04;letter-spacing:-.02em;outline:none;overflow-wrap:anywhere;min-height:2.3em}
+.wts{display:grid;gap:0}
+.wt{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--hair);padding:14px 0}
+.wt span{color:var(--mute);font-size:15px}
+.wt p{margin:0;font-size:clamp(28px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.metric{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec td{border-top:1px solid var(--hair);padding:9px 0}
+.spec td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));border-left:1px solid var(--hair);border-top:1px solid var(--hair)}
+.grid button{font:400 34px/1 Kovra,sans-serif;aspect-ratio:1;border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.grid button:hover,.grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.glyphs{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:24px;align-items:start}
+.big{position:sticky;top:16px;border:1px solid var(--hair);background:var(--tile);text-align:center;padding:16px}
+.big div{font:400 200px/1.15 Kovra,sans-serif}
+.big p{margin:0;color:var(--mute);font-size:15px}
+.big p b{color:var(--ink);font-weight:500}
+.text{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+.text h3{font:700 28px/1.1 Kovra,sans-serif;letter-spacing:-.015em;margin:0 0 10px}
+.text p{margin:0 0 12px}
+.text .s{font-size:14px;line-height:1.5}
+.text .m{font-size:20px;line-height:1.4;font-weight:500}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--mute);font-size:15px}
+.foot code{color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:760px){.metric,.glyphs{grid-template-columns:minmax(0,1fr)}.big{position:static}.big div{font-size:140px}.live{font-size:56px}.wt{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.grid button{transition:background .12s}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="mast"><span>Kovra</span><span>Neo-grotesk sans</span><span>Version 1.000</span></div>
+    <h1 class="word" id="word">Kovra</h1>
+    <div class="facts">
+      <div><b>4</b><small>weights, Light to Bold</small></div>
+      <div><b>__GLYPHCOUNT__</b><small>glyphs per weight</small></div>
+      <div><b>0.74</b><small>x-height to cap height</small></div>
+      <div><b>OTF · TTF · WOFF2</b><small>formats</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="tester">
+      <div class="bar">
+        <div class="seg" id="wsel" role="group" aria-label="Weight"></div>
+        <label class="sz" for="size">Size <input id="size" type="range" min="16" max="220" value="96"><output id="sizeo">96 px</output></label>
+        <div class="seg reset"><button id="reset" type="button" aria-pressed="false">Reset text</button></div>
+      </div>
+      <div class="live" id="live" contenteditable="true" spellcheck="false" aria-label="Type to test Kovra">Quiet systems, exact forms.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap">
+    <h2>Four weights, one skeleton</h2>
+    <p class="lede">Every weight is drawn from the same construction. Stems, bowls and terminals scale together, so the family keeps its rhythm from Light to Bold.</p>
+    <div class="wts" id="wts"></div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap metric">
+    <div>
+      <h2>A tall x-height with horizontal terminals</h2>
+      <p class="lede">The lowercase stands at 74% of cap height. Terminals on c, e, s, a and the figures are cut level, and the spacing is even, giving the calm, upright texture of the Akzidenz tradition.</p>
+      <div class="fig" id="fig"><svg id="msvg" role="img" aria-label="Vertical metrics drawn over the letters Hxgk"></svg></div>
+    </div>
+    <table class="spec">
+      <tbody>
+        <tr><td>Units per em</td><td>1000</td></tr>
+        <tr><td>Ascender</td><td>740</td></tr>
+        <tr><td>Cap height</td><td>700</td></tr>
+        <tr><td>x-height</td><td>520</td></tr>
+        <tr><td>Descender</td><td>−205</td></tr>
+        <tr><td>Stem, Light / Regular / Medium / Bold</td><td>60 / 84 / 102 / 128</td></tr>
+        <tr><td>Figures</td><td>Tabular lining</td></tr>
+        <tr><td>Character set</td><td>Latin-1 + Š Ž</td></tr>
+        <tr><td>Features</td><td>Kerning</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap">
+    <h2>Character set</h2>
+    <p class="lede">Select a glyph to enlarge it.</p>
+    <div class="glyphs">
+      <div class="grid" id="grid" role="group" aria-label="Glyphs"></div>
+      <div class="big" aria-live="polite"><div id="bigc">R</div><p id="bigi"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap text">
+    <div>
+      <h3>Built for running text</h3>
+      <p class="m">Kovra keeps its counters open and its joins light, so paragraphs stay even at reading sizes on screen and in print.</p>
+      <p>Its proportions follow the late nineteenth-century grotesks: a compact, upright skeleton with round letters that never quite become circles, and diagonals that end in level cuts. The result is neutral without being cold. It sets interfaces, signage and long reports with the same steady voice.</p>
+    </div>
+    <div>
+      <h3 style="font-weight:500">Numbers that line up</h3>
+      <p>All figures share one width, so columns of prices, dates and measurements align without extra work: 1,280.40 · 96.05 · 2026-12-09 · 07:45.</p>
+      <p class="s">Small text at 14px. AVATAR, LTV, Tokyo, Wolf, Yacht, “Typography”. The kerning table handles the awkward pairs of capitals, quotes and punctuation, so headlines need no manual fixes.</p>
+      <p class="s" style="font-weight:300">Light at 14px, for captions and quiet notes beside larger settings.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band rule">
+  <div class="wrap foot">
+    <span>Kovra, version 1.000, 2026</span>
+    <span>Files: <code>fonts/otf</code>, <code>fonts/ttf</code>, <code>fonts/woff2</code></span>
+  </div>
+</footer>
+
+<script>
+{
+const W=[["Light",300],["Regular",400],["Medium",500],["Bold",700]];
+const CH=__CHARS__;
+const DEF="Quiet systems, exact forms.";
+const live=document.getElementById("live"),wsel=document.getElementById("wsel"),size=document.getElementById("size"),sizeo=document.getElementById("sizeo");
+let cur=400;
+wsel.innerHTML=W.map(([n,v])=>`<button type="button" data-w="${v}" aria-pressed="${v===cur}">${n}</button>`).join("");
+const setW=v=>{cur=v;live.style.fontWeight=v;for(const b of wsel.children)b.setAttribute("aria-pressed",String(+b.dataset.w===v));};
+wsel.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setW(+b.dataset.w);});
+const setS=()=>{live.style.fontSize=size.value+"px";sizeo.textContent=size.value+" px";};
+size.addEventListener("input",setS);
+document.getElementById("reset").addEventListener("click",()=>{live.textContent=DEF;size.value=window.innerWidth<760?56:96;setS();setW(400);});
+if(window.innerWidth<760){size.value=56;}
+setS();setW(400);
+
+document.getElementById("wts").innerHTML=W.map(([n,v])=>`<div class="wt"><span>${n} ${v}</span><p style="font-weight:${v}">Hamburgefonstiv 0123456789</p></div>`).join("");
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById("grid"),bigc=document.getElementById("bigc"),bigi=document.getElementById("bigi");
+grid.innerHTML=CH.map(c=>`<button type="button" data-c="${esc(c)}" aria-label="U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}" aria-pressed="false">${esc(c)}</button>`).join("");
+const pick=b=>{for(const x of grid.querySelectorAll("[aria-pressed=true]"))x.setAttribute("aria-pressed","false");b.setAttribute("aria-pressed","true");const c=b.dataset.c;bigc.textContent=c;bigi.innerHTML=`<b>U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}</b>`;};
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b);});
+const first=[...grid.children].find(b=>b.dataset.c==="R");if(first)pick(first);
+
+const s=document.getElementById("msvg");
+const draw=()=>{
+  const Wd=s.clientWidth,Ht=s.clientHeight;if(!Wd||!Ht)return;
+  const top=24,bot=28,upm=1000,asc=740,desc=-205;
+  const k=(Ht-top-bot)/(asc-desc+40);
+  const fs=upm*k,base=top+(asc+20)*k;
+  const y=v=>base-v*k;
+  const lines=[["Ascender",740],["Cap height",700],["x-height",520],["Baseline",0],["Descender",-205]];
+  const lab=Wd<520?0:1;
+  const tx=lab?Wd-8:0;
+  let out=lines.map(([n,v])=>`<line x1="0" x2="${Wd}" y1="${y(v)}" y2="${y(v)}" stroke="var(--red)" stroke-width="${v===0?1.5:1}" ${v===0?"":'stroke-dasharray="4 4"'}/>`+(lab?`<text x="${tx}" y="${y(v)-6}" text-anchor="end" fill="var(--red)" font-size="14" style="font-family:Kovra">${n} ${v}</text>`:"")).join("");
+  out+=`<text x="4" y="${base}" font-size="${fs}" fill="var(--ink)" style="font-family:Kovra;font-weight:500;letter-spacing:-.01em">Hxgk</text>`;
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
